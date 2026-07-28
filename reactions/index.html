@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Reactions • vilinyla</title>
+
+    <link
+        rel="stylesheet"
+        href="reactions.css"
+    >
+</head>
+
+<body>
+
+    <div class="background"></div>
+
+
+    <!-- =========================================
+         MOBILE OVERLAY
+    ========================================== -->
+
+    <div
+        class="sidebar-overlay"
+        id="sidebarOverlay">
+    </div>
+
+
+    <!-- =========================================
+         SIDEBAR
+    ========================================== -->
+
+    <aside
+        class="sidebar"
+        id="sidebar">
+
+        <div class="sidebar-top">
+
+            <a
+                href="/"
+                class="brand">
+
+                <div class="brand-avatar">
+                    v
+                </div>
+
+                <div class="brand-text">
+                    <strong>vilinyla</strong>
+                    <span>Reactions</span>
+                </div>
+
+            </a>
+
+
+            <button
+                class="mobile-close"
+                id="mobileClose"
+                aria-label="Close menu">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <!-- SIDEBAR SEARCH -->
+
+        <div class="sidebar-search">
+
+            <span>⌕</span>
+
+            <input
+                type="search"
+                id="episodeSearch"
+                placeholder="Search reactions..."
+                autocomplete="off">
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <nav
+            class="reaction-navigation"
+            id="reactionNavigation">
+
+            <!-- Generated automatically by reactions.js -->
+
+        </nav>
+
+
+        <!-- SIDEBAR BOTTOM -->
+
+        <div class="sidebar-bottom">
+
+            <a
+                href="/"
+                class="back-home">
+
+                <span>←</span>
+
+                <span>Back to website</span>
+
+            </a>
+
+
+            <button
+                class="sidebar-theme"
+                id="themeToggle">
+
+                <span id="themeIcon">☾</span>
+
+                <span>Appearance</span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main class="main-content">
+
+
+        <!-- MOBILE HEADER -->
+
+        <header class="mobile-header">
+
+            <button
+                class="menu-button"
+                id="mobileMenu"
+                aria-label="Open menu">
+
+                ☰
+
+            </button>
+
+
+            <div class="mobile-brand">
+
+                <strong>vilinyla</strong>
+
+                <span>Reactions</span>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================
+             CONTENT CONTAINER
+        ====================================== -->
+
+        <div class="content-container">
+
+
+            <!-- PAGE HEADER -->
+
+            <section class="page-heading">
+
+                <span class="eyebrow">
+                    REACTION LIBRARY
+                </span>
+
+                <h1>
+                    My Reactions
+                </h1>
+
+                <p>
+                    Watch my anime reactions and keep track
+                    of your progress.
+                </p>
+
+            </section>
+
+
+            <!-- =================================
+                 PLAYER
+            ================================== -->
+
+            <section class="player-card">
+
+
+                <!-- PLAYER TOP -->
+
+                <div class="player-information">
+
+                    <div>
+
+                        <span
+                            class="player-series"
+                            id="playerSeries">
+
+                            Select an episode
+
+                        </span>
+
+                        <h2 id="playerTitle">
+                            Nothing playing
+                        </h2>
+
+                    </div>
+
+
+                    <div
+                        class="player-status"
+                        id="playerStatus">
+
+                        Not started
+
+                    </div>
+
+                </div>
+
+
+                <!-- VIDEO -->
+
+                <div class="video-wrapper">
+
+                    <video
+                        id="videoPlayer"
+                        controls
+                        preload="metadata">
+
+                        Your browser does not support
+                        HTML5 video.
+
+                    </video>
+
+
+                    <div
+                        class="video-placeholder"
+                        id="videoPlaceholder">
+
+                        <div class="placeholder-icon">
+                            ▶
+                        </div>
+
+                        <strong>
+                            Select an episode
+                        </strong>
+
+                        <span>
+                            Choose an episode from the sidebar
+                            to begin watching.
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PLAYER CONTROLS -->
+
+                <div class="player-controls">
+
+                    <button
+                        class="player-button"
+                        id="previousEpisode">
+
+                        ← Previous
+
+                    </button>
+
+
+                    <button
+                        class="player-button watched-button"
+                        id="markWatched">
+
+                        Mark as watched
+
+                    </button>
+
+
+                    <button
+                        class="player-button"
+                        id="nextEpisode">
+
+                        Next →
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 CURRENT EPISODE INFORMATION
+            ================================== -->
+
+            <section
+                class="episode-details"
+                id="episodeDetails">
+
+                <div class="details-header">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            EPISODE
+                        </span>
+
+                        <h2 id="detailsTitle">
+                            Select an episode
+                        </h2>
+
+                    </div>
+
+                    <span
+                        class="details-number"
+                        id="detailsNumber">
+
+                        --
+
+                    </span>
+
+                </div>
+
+
+                <p id="detailsDescription">
+                    Select an episode from the sidebar
+                    to see its information.
+                </p>
+
+            </section>
+
+
+            <!-- =================================
+                 FOOTER
+            ================================== -->
+
+            <footer>
+
+                <span>
+                    © 2026 vilinyla
+                </span>
+
+                <span>•</span>
+
+                <a href="/">
+                    vilinyla.com
+                </a>
+
+            </footer>
+
+        </div>
+
+    </main>
+
+
+    <script src="reactions.js"></script>
+
+</body>
+</html>
