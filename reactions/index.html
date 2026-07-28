@@ -3,74 +3,53 @@
 
 <head>
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Reactions • vilinyla</title>
 
-    <link
-        rel="stylesheet"
-        href="reactions.css"
-    >
+    <link rel="stylesheet" href="reactions.css">
 </head>
 
 <body>
 
     <div class="background"></div>
 
-
-    <!-- =========================================
-         MOBILE OVERLAY
-    ========================================== -->
-
-    <div
-        class="sidebar-overlay"
-        id="sidebarOverlay">
-    </div>
+    <!-- Mobile overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
 
-    <!-- =========================================
+    <!-- ==================================================
          SIDEBAR
-    ========================================== -->
+    =================================================== -->
 
-    <aside
-        class="sidebar"
-        id="sidebar">
+    <aside class="sidebar" id="sidebar">
 
-        <div class="sidebar-top">
+        <div class="sidebar-header">
 
-            <a
-                href="/"
-                class="brand">
+            <a href="/" class="brand">
 
                 <div class="brand-avatar">
                     v
                 </div>
 
-                <div class="brand-text">
+                <div>
                     <strong>vilinyla</strong>
                     <span>Reactions</span>
                 </div>
 
             </a>
 
-
             <button
                 class="mobile-close"
                 id="mobileClose"
                 aria-label="Close menu">
-
                 ×
-
             </button>
 
         </div>
 
 
-        <!-- SIDEBAR SEARCH -->
+        <!-- Search -->
 
         <div class="sidebar-search">
 
@@ -85,39 +64,537 @@
         </div>
 
 
-        <!-- NAVIGATION -->
+        <!-- ==================================================
+             REACTION MENU
+        =================================================== -->
 
-        <nav
-            class="reaction-navigation"
-            id="reactionNavigation">
-
-            <!-- Generated automatically by reactions.js -->
-
-        </nav>
+<nav class="reaction-menu">
 
 
-        <!-- SIDEBAR BOTTOM -->
+<!-- ==================================================
+     ANIME 1
+=================================================== -->
+
+<div class="anime-group open">
+
+    <button class="anime-button">
+
+        <span class="anime-icon">
+            🌸
+        </span>
+
+        <span class="anime-info">
+
+            <strong>
+                BLEACH
+            </strong>
+
+            <small>
+                0 / 12 watched
+            </small>
+
+        </span>
+
+        <span class="arrow">
+            ›
+        </span>
+
+    </button>
+
+
+    <div class="season-list">
+
+
+        <div class="season-group open">
+
+            <button class="season-button">
+
+                <span>
+                    Season 1
+                </span>
+
+                <small>
+                    0 / 12
+                </small>
+
+            </button>
+
+
+            <div class="episode-list">
+
+
+                <!-- Episodes 1-12 -->
+
+                <button class="episode-button"
+                data-video="https://placeholdervideo.dev/1920x1080"
+                data-anime="Example Anime One"
+                data-season="Season 1"
+                data-episode="1"
+                data-title="Episode 1"
+                data-description="Reaction to Episode 1.">
+
+<img class="episode-thumbnail" src="thumbnails/testatateeee.png" alt="Example Anime One Episode 1">
+
+                    <span class="episode-number">01</span>
+                    <span class="episode-name">Episode 1</span>
+                    <span class="watched-check">✓</span>
+
+                </button>
+
+
+                <button class="episode-button"
+                data-video="https://placeholdervideo.dev/1920x1080"
+                data-anime="Example Anime One"
+                data-season="Season 1"
+                data-episode="2"
+                data-title="Episode 2"
+                data-description="Reaction to Episode 2.">
+
+<img class="episode-thumbnail" src="thumbnails/testatateeee.png" alt="Example Anime One Episode 1">
+
+                    <span class="episode-number">02</span>
+                    <span class="episode-name">Episode 2</span>
+                    <span class="watched-check">✓</span>
+
+                </button>
+
+
+                <button class="episode-button"
+                data-video="https://placeholdervideo.dev/1920x1080"
+                data-anime="Example Anime One"
+                data-season="Season 1"
+                data-episode="3"
+                data-title="Episode 3"
+                data-description="Reaction to Episode 3.">
+
+<img class="episode-thumbnail" src="thumbnails/testatateeee.png" alt="Example Anime One Episode 1">
+
+                    <span class="episode-number">03</span>
+                    <span class="episode-name">Episode 3</span>
+                    <span class="watched-check">✓</span>
+
+                </button>
+
+
+                <button class="episode-button"
+                data-video="https://placeholdervideo.dev/1920x1080"
+                data-anime="Example Anime One"
+                data-season="Season 1"
+                data-episode="4"
+                data-title="Episode 4"
+                data-description="Reaction to Episode 4.">
+
+<img class="episode-thumbnail" src="thumbnails/testatateeee.png" alt="Example Anime One Episode 1">
+
+                    <span class="episode-number">04</span>
+                    <span class="episode-name">Episode 4</span>
+                    <span class="watched-check">✓</span>
+
+                </button>
+
+
+                <button class="episode-button"
+                data-video="https://placeholdervideo.dev/1920x1080"
+                data-anime="Example Anime One"
+                data-season="Season 1"
+                data-episode="5"
+                data-title="Episode 5"
+                data-description="Reaction to Episode 5.">
+
+<img class="episode-thumbnail" src="thumbnails/testatateeee.png" alt="Example Anime One Episode 1">
+
+                    <span class="episode-number">05</span>
+                    <span class="episode-name">Episode 5</span>
+                    <span class="watched-check">✓</span>
+
+                </button>
+
+
+                <button class="episode-button"
+                data-video="https://placeholdervideo.dev/1920x1080"
+                data-anime="Example Anime One"
+                data-season="Season 1"
+                data-episode="6"
+                data-title="Episode 6"
+                data-description="Reaction to Episode 6.">
+
+<img class="episode-thumbnail" src="thumbnails/testatateeee.png" alt="Example Anime One Episode 1">
+
+                    <span class="episode-number">06</span>
+                    <span class="episode-name">Episode 6</span>
+                    <span class="watched-check">✓</span>
+
+                </button>
+
+
+                <button class="episode-button"
+                data-video="https://placeholdervideo.dev/1920x1080"
+                data-anime="Example Anime One"
+                data-season="Season 1"
+                data-episode="7"
+                data-title="Episode 7"
+                data-description="Reaction to Episode 7.">
+
+<img class="episode-thumbnail" src="thumbnails/testatateeee.png" alt="Example Anime One Episode 1">
+
+                    <span class="episode-number">07</span>
+                    <span class="episode-name">Episode 7</span>
+                    <span class="watched-check">✓</span>
+
+                </button>
+
+
+                <button class="episode-button"
+                data-video="https://placeholdervideo.dev/1920x1080"
+                data-anime="Example Anime One"
+                data-season="Season 1"
+                data-episode="8"
+                data-title="Episode 8"
+                data-description="Reaction to Episode 8.">
+
+<img class="episode-thumbnail" src="thumbnails/testatateeee.png" alt="Example Anime One Episode 1">
+
+                    <span class="episode-number">08</span>
+                    <span class="episode-name">Episode 8</span>
+                    <span class="watched-check">✓</span>
+
+                </button>
+
+
+                <button class="episode-button"
+                data-video="https://placeholdervideo.dev/1920x1080"
+                data-anime="Example Anime One"
+                data-season="Season 1"
+                data-episode="9"
+                data-title="Episode 9"
+                data-description="Reaction to Episode 9.">
+
+<img class="episode-thumbnail" src="thumbnails/testatateeee.png" alt="Example Anime One Episode 1">
+
+                    <span class="episode-number">09</span>
+                    <span class="episode-name">Episode 9</span>
+                    <span class="watched-check">✓</span>
+
+                </button>
+
+
+                <button class="episode-button"
+                data-video="https://placeholdervideo.dev/1920x1080"
+                data-anime="Example Anime One"
+                data-season="Season 1"
+                data-episode="10"
+                data-title="Episode 10"
+                data-description="Reaction to Episode 10.">
+
+<img class="episode-thumbnail" src="thumbnails/testatateeee.png" alt="Example Anime One Episode 1">
+
+                    <span class="episode-number">10</span>
+                    <span class="episode-name">Episode 10</span>
+                    <span class="watched-check">✓</span>
+
+                </button>
+
+
+                <button class="episode-button"
+                data-video="https://placeholdervideo.dev/1920x1080"
+                data-anime="Example Anime One"
+                data-season="Season 1"
+                data-episode="11"
+                data-title="Episode 11"
+                data-description="Reaction to Episode 11.">
+
+<img class="episode-thumbnail" src="thumbnails/testatateeee.png" alt="Example Anime One Episode 1">
+
+                    <span class="episode-number">11</span>
+                    <span class="episode-name">Episode 11</span>
+                    <span class="watched-check">✓</span>
+
+                </button>
+
+
+                <button class="episode-button"
+                data-video="https://placeholdervideo.dev/1920x1080"
+                data-anime="Example Anime One"
+                data-season="Season 1"
+                data-episode="12"
+                data-title="Episode 12"
+                data-description="Reaction to Episode 12.">
+
+<img class="episode-thumbnail" src="thumbnails/testatateeee.png" alt="Example Anime One Episode 1">
+
+                    <span class="episode-number">12</span>
+                    <span class="episode-name">Episode 12</span>
+                    <span class="watched-check">✓</span>
+
+                </button>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- ==================================================
+     ANIME 2
+=================================================== -->
+
+
+<div class="anime-group">
+
+    <button class="anime-button">
+
+        <span class="anime-icon">
+            ⭐
+        </span>
+
+        <span class="anime-info">
+
+            <strong>
+                Youjo Senki
+            </strong>
+
+            <small>
+                0 / 10 watched
+            </small>
+
+        </span>
+
+        <span class="arrow">
+            ›
+        </span>
+
+    </button>
+
+
+
+    <div class="season-list">
+
+
+        <!-- Season 1 -->
+
+        <div class="season-group">
+
+            <button class="season-button">
+
+                <span>
+                    Season 1
+                </span>
+
+                <small>
+                    0 / 4
+                </small>
+
+            </button>
+
+
+            <div class="episode-list">
+
+
+                <button class="episode-button"
+                data-video="https://placeholdervideo.dev/1920x1080"
+                data-anime="Example Anime Two"
+                data-season="Season 1"
+                data-episode="1"
+                data-title="Episode 1"
+                data-description="Reaction to Episode 1.">
+
+                    <span class="episode-number">01</span>
+                    <span class="episode-name">Episode 1</span>
+                    <span class="watched-check">✓</span>
+
+                </button>
+
+
+                <button class="episode-button"
+                data-video="https://placeholdervideo.dev/1920x1080"
+                data-anime="Example Anime Two"
+                data-season="Season 1"
+                data-episode="2"
+                data-title="Episode 2">
+
+                    <span class="episode-number">02</span>
+                    <span class="episode-name">Episode 2</span>
+                    <span class="watched-check">✓</span>
+
+                </button>
+
+
+                <button class="episode-button"
+                data-video="https://placeholdervideo.dev/1920x1080"
+                data-anime="Example Anime Two"
+                data-season="Season 1"
+                data-episode="3"
+                data-title="Episode 3">
+
+                    <span class="episode-number">03</span>
+                    <span class="episode-name">Episode 3</span>
+                    <span class="watched-check">✓</span>
+
+                </button>
+
+
+                <button class="episode-button"
+                data-video="https://placeholdervideo.dev/1920x1080"
+                data-anime="Example Anime Two"
+                data-season="Season 1"
+                data-episode="4"
+                data-title="Episode 4">
+
+                    <span class="episode-number">04</span>
+                    <span class="episode-name">Episode 4</span>
+                    <span class="watched-check">✓</span>
+
+                </button>
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Season 2 -->
+
+        <div class="season-group">
+
+            <button class="season-button">
+
+                <span>
+                    Season 2
+                </span>
+
+                <small>
+                    0 / 6
+                </small>
+
+            </button>
+
+
+            <div class="episode-list">
+
+
+                <!-- Same structure: Episodes 1-6 -->
+
+
+                <button class="episode-button"
+                data-video="https://placeholdervideo.dev/1920x1080"
+                data-anime="Example Anime Two"
+                data-season="Season 2"
+                data-episode="1"
+                data-title="Episode 1">
+
+                    <span class="episode-number">01</span>
+                    <span class="episode-name">Episode 1</span>
+                    <span class="watched-check">✓</span>
+
+                </button>
+
+
+                <button class="episode-button"
+                data-video="https://placeholdervideo.dev/1920x1080"
+                data-anime="Example Anime Two"
+                data-season="Season 2"
+                data-episode="2"
+                data-title="Episode 2">
+
+                    <span class="episode-number">02</span>
+                    <span class="episode-name">Episode 2</span>
+                    <span class="watched-check">✓</span>
+
+                </button>
+
+
+                <button class="episode-button"
+                data-video="https://placeholdervideo.dev/1920x1080"
+                data-anime="Example Anime Two"
+                data-season="Season 2"
+                data-episode="3"
+                data-title="Episode 3">
+
+                    <span class="episode-number">03</span>
+                    <span class="episode-name">Episode 3</span>
+                    <span class="watched-check">✓</span>
+
+                </button>
+
+
+                <button class="episode-button"
+                data-video="https://placeholdervideo.dev/1920x1080"
+                data-anime="Example Anime Two"
+                data-season="Season 2"
+                data-episode="4"
+                data-title="Episode 4">
+
+                    <span class="episode-number">04</span>
+                    <span class="episode-name">Episode 4</span>
+                    <span class="watched-check">✓</span>
+
+                </button>
+
+
+                <button class="episode-button"
+                data-video="https://placeholdervideo.dev/1920x1080"
+                data-anime="Example Anime Two"
+                data-season="Season 2"
+                data-episode="5"
+                data-title="Episode 5">
+
+                    <span class="episode-number">05</span>
+                    <span class="episode-name">Episode 5</span>
+                    <span class="watched-check">✓</span>
+
+                </button>
+
+
+                <button class="episode-button"
+                data-video="https://placeholdervideo.dev/1920x1080"
+                data-anime="Example Anime Two"
+                data-season="Season 2"
+                data-episode="6"
+                data-title="Episode 6">
+
+                    <span class="episode-number">06</span>
+                    <span class="episode-name">Episode 6</span>
+                    <span class="watched-check">✓</span>
+
+                </button>
+
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+</nav>
+
+        <!-- Sidebar bottom -->
 
         <div class="sidebar-bottom">
 
-            <a
-                href="/"
-                class="back-home">
-
+            <a href="/" class="sidebar-link">
                 <span>←</span>
-
-                <span>Back to website</span>
-
+                Back to website
             </a>
 
-
             <button
-                class="sidebar-theme"
+                class="sidebar-link"
                 id="themeToggle">
 
-                <span id="themeIcon">☾</span>
+                <span id="themeIcon">
+                    ☾
+                </span>
 
-                <span>Appearance</span>
+                Appearance
 
             </button>
 
@@ -126,46 +603,44 @@
     </aside>
 
 
-    <!-- =========================================
+    <!-- ==================================================
          MAIN CONTENT
-    ========================================== -->
+    =================================================== -->
 
     <main class="main-content">
 
 
-        <!-- MOBILE HEADER -->
+        <!-- Mobile header -->
 
         <header class="mobile-header">
 
             <button
                 class="menu-button"
-                id="mobileMenu"
-                aria-label="Open menu">
+                id="mobileMenu">
 
                 ☰
 
             </button>
 
+            <div>
 
-            <div class="mobile-brand">
+                <strong>
+                    vilinyla
+                </strong>
 
-                <strong>vilinyla</strong>
-
-                <span>Reactions</span>
+                <span>
+                    Reactions
+                </span>
 
             </div>
 
         </header>
 
 
-        <!-- =====================================
-             CONTENT CONTAINER
-        ====================================== -->
-
         <div class="content-container">
 
 
-            <!-- PAGE HEADER -->
+            <!-- Page heading -->
 
             <section class="page-heading">
 
@@ -185,14 +660,11 @@
             </section>
 
 
-            <!-- =================================
+            <!-- ==================================================
                  PLAYER
-            ================================== -->
+            =================================================== -->
 
             <section class="player-card">
-
-
-                <!-- PLAYER TOP -->
 
                 <div class="player-information">
 
@@ -224,7 +696,7 @@
                 </div>
 
 
-                <!-- VIDEO -->
+                <!-- Video -->
 
                 <div class="video-wrapper">
 
@@ -252,8 +724,8 @@
                         </strong>
 
                         <span>
-                            Choose an episode from the sidebar
-                            to begin watching.
+                            Choose an episode from the
+                            sidebar to begin watching.
                         </span>
 
                     </div>
@@ -261,13 +733,14 @@
                 </div>
 
 
-                <!-- PLAYER CONTROLS -->
+                <!-- Controls -->
 
                 <div class="player-controls">
 
                     <button
                         class="player-button"
-                        id="previousEpisode">
+                        id="previousEpisode"
+                        disabled>
 
                         ← Previous
 
@@ -276,7 +749,8 @@
 
                     <button
                         class="player-button watched-button"
-                        id="markWatched">
+                        id="markWatched"
+                        disabled>
 
                         Mark as watched
 
@@ -285,7 +759,8 @@
 
                     <button
                         class="player-button"
-                        id="nextEpisode">
+                        id="nextEpisode"
+                        disabled>
 
                         Next →
 
@@ -296,13 +771,11 @@
             </section>
 
 
-            <!-- =================================
-                 CURRENT EPISODE INFORMATION
-            ================================== -->
+            <!-- ==================================================
+                 EPISODE INFORMATION
+            =================================================== -->
 
-            <section
-                class="episode-details"
-                id="episodeDetails">
+            <section class="episode-details">
 
                 <div class="details-header">
 
@@ -330,16 +803,16 @@
 
 
                 <p id="detailsDescription">
+
                     Select an episode from the sidebar
                     to see its information.
+
                 </p>
 
             </section>
 
 
-            <!-- =================================
-                 FOOTER
-            ================================== -->
+            <!-- Footer -->
 
             <footer>
 

@@ -5,105 +5,74 @@
 
 
 /* =====================================================
-   REACTION LIBRARY
-=====================================================
-
-   ADD YOUR REACTIONS HERE.
-
-   Each anime contains seasons.
-   Each season contains episodes.
-
-   For "video", you can eventually put:
-   
-   - A direct .mp4 URL
-   - A video-hosting URL appropriate for your player
-   - Or modify loadVideo() below for Mux/etc.
-
+   ELEMENTS
 ===================================================== */
 
-const reactionLibrary = [
+const videoPlayer =
+    document.getElementById("videoPlayer");
 
-    {
-        id: "example-anime",
+const videoPlaceholder =
+    document.getElementById("videoPlaceholder");
 
-        title: "Example Anime",
+const playerSeries =
+    document.getElementById("playerSeries");
 
-        icon: "🎬",
+const playerTitle =
+    document.getElementById("playerTitle");
 
-        seasons: [
+const playerStatus =
+    document.getElementById("playerStatus");
 
-            {
-                id: "season-1",
+const detailsTitle =
+    document.getElementById("detailsTitle");
 
-                title: "Season 1",
+const detailsNumber =
+    document.getElementById("detailsNumber");
 
-                episodes: [
+const detailsDescription =
+    document.getElementById("detailsDescription");
 
-                    {
-                        id: "episode-1",
-                        number: 1,
-                        title: "Episode 1",
-                        description:
-                            "My reaction to the first episode.",
-                        video:
-                            "YOUR_VIDEO_URL_HERE"
-                    },
+const previousButton =
+    document.getElementById("previousEpisode");
 
-                    {
-                        id: "episode-2",
-                        number: 2,
-                        title: "Episode 2",
-                        description:
-                            "My reaction to the second episode.",
-                        video:
-                            "YOUR_VIDEO_URL_HERE"
-                    },
+const nextButton =
+    document.getElementById("nextEpisode");
 
-                    {
-                        id: "episode-3",
-                        number: 3,
-                        title: "Episode 3",
-                        description:
-                            "My reaction to the third episode.",
-                        video:
-                            "YOUR_VIDEO_URL_HERE"
-                    },
+const markWatchedButton =
+    document.getElementById("markWatched");
 
-                    {
-                        id: "episode-4",
-                        number: 4,
-                        title: "Episode 4",
-                        description:
-                            "My reaction to the fourth episode.",
-                        video:
-                            "YOUR_VIDEO_URL_HERE"
-                    }
+const searchInput =
+    document.getElementById("episodeSearch");
 
-                ]
+const themeToggle =
+    document.getElementById("themeToggle");
 
-            }
+const themeIcon =
+    document.getElementById("themeIcon");
 
-        ]
+const sidebar =
+    document.getElementById("sidebar");
 
-    }
+const sidebarOverlay =
+    document.getElementById("sidebarOverlay");
 
-];
+const mobileMenu =
+    document.getElementById("mobileMenu");
+
+const mobileClose =
+    document.getElementById("mobileClose");
 
 
 /* =====================================================
-   STORAGE KEYS
+   STORAGE
 ===================================================== */
 
 const WATCHED_KEY =
-    "vilinyla-reactions-watched";
+    "vilinyla-watched-reactions";
 
 const LAST_EPISODE_KEY =
     "vilinyla-last-reaction";
 
-
-/* =====================================================
-   LOAD SAVED DATA
-===================================================== */
 
 let watchedEpisodes =
     JSON.parse(
@@ -111,686 +80,162 @@ let watchedEpisodes =
     ) || [];
 
 
-let currentAnime = null;
-
-let currentSeason = null;
-
-let currentEpisode = null;
+let currentEpisode =
+    null;
 
 
 /* =====================================================
-   DOM ELEMENTS
+   EPISODE BUTTONS
 ===================================================== */
 
-const navigation =
-    document.getElementById(
-        "reactionNavigation"
-    );
-
-
-const videoPlayer =
-    document.getElementById(
-        "videoPlayer"
-    );
-
-
-const videoPlaceholder =
-    document.getElementById(
-        "videoPlaceholder"
-    );
-
-
-const playerSeries =
-    document.getElementById(
-        "playerSeries"
-    );
-
-
-const playerTitle =
-    document.getElementById(
-        "playerTitle"
-    );
-
-
-const playerStatus =
-    document.getElementById(
-        "playerStatus"
-    );
-
-
-const detailsTitle =
-    document.getElementById(
-        "detailsTitle"
-    );
-
-
-const detailsNumber =
-    document.getElementById(
-        "detailsNumber"
-    );
-
-
-const detailsDescription =
-    document.getElementById(
-        "detailsDescription"
-    );
-
-
-const previousButton =
-    document.getElementById(
-        "previousEpisode"
-    );
-
-
-const nextButton =
-    document.getElementById(
-        "nextEpisode"
-    );
-
-
-const markWatchedButton =
-    document.getElementById(
-        "markWatched"
-    );
-
-
-const searchInput =
-    document.getElementById(
-        "episodeSearch"
-    );
-
-
-const sidebar =
-    document.getElementById(
-        "sidebar"
-    );
-
-
-const sidebarOverlay =
-    document.getElementById(
-        "sidebarOverlay"
-    );
-
-
-const mobileMenu =
-    document.getElementById(
-        "mobileMenu"
-    );
-
-
-const mobileClose =
-    document.getElementById(
-        "mobileClose"
-    );
-
-
-const themeToggle =
-    document.getElementById(
-        "themeToggle"
-    );
-
-
-const themeIcon =
-    document.getElementById(
-        "themeIcon"
+const episodeButtons =
+    Array.from(
+        document.querySelectorAll(
+            ".episode-button"
+        )
     );
 
 
 /* =====================================================
-   STORAGE
+   ANIME / SEASON BUTTONS
 ===================================================== */
 
-function saveWatched() {
-
-    localStorage.setItem(
-        WATCHED_KEY,
-        JSON.stringify(watchedEpisodes)
+const animeButtons =
+    document.querySelectorAll(
+        ".anime-button"
     );
 
-}
 
-
-/* =====================================================
-   IS WATCHED?
-===================================================== */
-
-function isWatched(episodeID) {
-
-    return watchedEpisodes.includes(
-        episodeID
+const seasonButtons =
+    document.querySelectorAll(
+        ".season-button"
     );
 
-}
-
 
 /* =====================================================
-   TOGGLE WATCHED
+   ANIME COLLAPSING
 ===================================================== */
 
-function toggleWatched(episodeID) {
+animeButtons.forEach(button => {
 
-    if (
-        isWatched(episodeID)
-    ) {
+    button.addEventListener(
+        "click",
+        () => {
 
-        watchedEpisodes =
-            watchedEpisodes.filter(
-                id => id !== episodeID
-            );
+            const animeGroup =
+                button.closest(
+                    ".anime-group"
+                );
 
-    } else {
-
-        watchedEpisodes.push(
-            episodeID
-        );
-
-    }
-
-
-    saveWatched();
-
-    updateNavigation();
-
-    updatePlayer();
-
-}
-
-
-/* =====================================================
-   ANIME PROGRESS
-===================================================== */
-
-function getAnimeProgress(anime) {
-
-    let total = 0;
-
-    let watched = 0;
-
-
-    anime.seasons.forEach(
-        season => {
-
-            season.episodes.forEach(
-                episode => {
-
-                    total++;
-
-                    if (
-                        isWatched(
-                            episode.id
-                        )
-                    ) {
-
-                        watched++;
-
-                    }
-
-                }
+            animeGroup.classList.toggle(
+                "open"
             );
 
         }
     );
 
-
-    return {
-        total,
-        watched
-    };
-
-}
+});
 
 
 /* =====================================================
-   SEASON PROGRESS
+   SEASON COLLAPSING
 ===================================================== */
 
-function getSeasonProgress(season) {
+seasonButtons.forEach(button => {
 
-    const total =
-        season.episodes.length;
+    button.addEventListener(
+        "click",
+        () => {
 
-
-    const watched =
-        season.episodes.filter(
-            episode =>
-                isWatched(
-                    episode.id
-                )
-        ).length;
-
-
-    return {
-        total,
-        watched
-    };
-
-}
-
-
-/* =====================================================
-   BUILD SIDEBAR
-===================================================== */
-
-function updateNavigation(
-    searchTerm = ""
-) {
-
-    navigation.innerHTML = "";
-
-
-    const search =
-        searchTerm
-            .trim()
-            .toLowerCase();
-
-
-    reactionLibrary.forEach(
-        anime => {
-
-            const animeProgress =
-                getAnimeProgress(anime);
-
-
-            const animeElement =
-                document.createElement(
-                    "div"
+            const seasonGroup =
+                button.closest(
+                    ".season-group"
                 );
 
-
-            animeElement.className =
-                "nav-anime";
-
-
-            animeElement.dataset.anime =
-                anime.id;
-
-
-            /* =====================================
-               ANIME BUTTON
-            ====================================== */
-
-            const animeButton =
-                document.createElement(
-                    "button"
-                );
-
-
-            animeButton.className =
-                "nav-anime-button";
-
-
-            animeButton.innerHTML = `
-
-                <span class="nav-anime-icon">
-                    ${anime.icon || "🎬"}
-                </span>
-
-                <span class="nav-anime-info">
-
-                    <strong>
-                        ${anime.title}
-                    </strong>
-
-                    <small>
-                        ${animeProgress.watched}
-                        /
-                        ${animeProgress.total}
-                        watched
-                    </small>
-
-                </span>
-
-                <span class="nav-arrow">
-                    ›
-                </span>
-
-            `;
-
-
-            animeElement.appendChild(
-                animeButton
-            );
-
-
-            /* =====================================
-               SEASONS
-            ====================================== */
-
-            const seasonsContainer =
-                document.createElement(
-                    "div"
-                );
-
-
-            seasonsContainer.className =
-                "nav-seasons";
-
-
-            anime.seasons.forEach(
-                season => {
-
-                    const matchingEpisodes =
-                        season.episodes.filter(
-                            episode =>
-                                !search ||
-                                anime.title
-                                    .toLowerCase()
-                                    .includes(search) ||
-                                season.title
-                                    .toLowerCase()
-                                    .includes(search) ||
-                                episode.title
-                                    .toLowerCase()
-                                    .includes(search)
-                        );
-
-
-                    if (
-                        search &&
-                        matchingEpisodes.length === 0
-                    ) {
-
-                        return;
-
-                    }
-
-
-                    const seasonElement =
-                        document.createElement(
-                            "div"
-                        );
-
-
-                    seasonElement.className =
-                        "nav-season";
-
-
-                    seasonElement.dataset.season =
-                        season.id;
-
-
-                    const seasonProgress =
-                        getSeasonProgress(
-                            season
-                        );
-
-
-                    /* =================================
-                       SEASON BUTTON
-                    ================================== */
-
-                    const seasonButton =
-                        document.createElement(
-                            "button"
-                        );
-
-
-                    seasonButton.className =
-                        "nav-season-button";
-
-
-                    seasonButton.innerHTML = `
-
-                        <span class="season-name">
-                            ${season.title}
-                        </span>
-
-                        <span class="season-count">
-                            ${seasonProgress.watched}/${seasonProgress.total}
-                        </span>
-
-                    `;
-
-
-                    seasonElement.appendChild(
-                        seasonButton
-                    );
-
-
-                    /* =================================
-                       EPISODES
-                    ================================== */
-
-                    const episodeContainer =
-                        document.createElement(
-                            "div"
-                        );
-
-
-                    episodeContainer.className =
-                        "nav-episodes";
-
-
-                    season.episodes.forEach(
-                        episode => {
-
-                            if (
-                                search &&
-                                !anime.title
-                                    .toLowerCase()
-                                    .includes(search) &&
-                                !season.title
-                                    .toLowerCase()
-                                    .includes(search) &&
-                                !episode.title
-                                    .toLowerCase()
-                                    .includes(search)
-                            ) {
-
-                                return;
-
-                            }
-
-
-                            const episodeButton =
-                                document.createElement(
-                                    "button"
-                                );
-
-
-                            episodeButton.className =
-                                "nav-episode";
-
-
-                            episodeButton.dataset.episode =
-                                episode.id;
-
-
-                            if (
-                                isWatched(
-                                    episode.id
-                                )
-                            ) {
-
-                                episodeButton.classList.add(
-                                    "watched"
-                                );
-
-                            }
-
-
-                            if (
-                                currentEpisode &&
-                                currentEpisode.id ===
-                                episode.id
-                            ) {
-
-                                episodeButton.classList.add(
-                                    "active"
-                                );
-
-                            }
-
-
-                            episodeButton.innerHTML = `
-
-                                <span class="nav-episode-number">
-                                    ${String(
-                                        episode.number
-                                    ).padStart(2, "0")}
-                                </span>
-
-                                <span class="nav-episode-title">
-                                    ${episode.title}
-                                </span>
-
-                                <span class="nav-check">
-                                    ✓
-                                </span>
-
-                            `;
-
-
-                            episodeButton.addEventListener(
-                                "click",
-                                () => {
-
-                                    selectEpisode(
-                                        anime,
-                                        season,
-                                        episode
-                                    );
-
-
-                                    closeMobileSidebar();
-
-                                }
-                            );
-
-
-                            episodeContainer.appendChild(
-                                episodeButton
-                            );
-
-                        }
-                    );
-
-
-                    seasonElement.appendChild(
-                        episodeContainer
-                    );
-
-
-                    /* =================================
-                       SEASON CLICK
-                    ================================== */
-
-                    seasonButton.addEventListener(
-                        "click",
-                        () => {
-
-                            seasonElement.classList.toggle(
-                                "open"
-                            );
-
-                        }
-                    );
-
-
-                    seasonsContainer.appendChild(
-                        seasonElement
-                    );
-
-                }
-            );
-
-
-            animeElement.appendChild(
-                seasonsContainer
-            );
-
-
-            /* =====================================
-               ANIME CLICK
-            ====================================== */
-
-            animeButton.addEventListener(
-                "click",
-                () => {
-
-                    animeElement.classList.toggle(
-                        "open"
-                    );
-
-                }
-            );
-
-
-            navigation.appendChild(
-                animeElement
+            seasonGroup.classList.toggle(
+                "open"
             );
 
         }
     );
 
-
-    /*
-       Automatically open search results.
-    */
-
-    if (search) {
-
-        document
-            .querySelectorAll(".nav-anime")
-            .forEach(
-                animeElement => {
-
-                    animeElement.classList.add(
-                        "open"
-                    );
-
-                }
-            );
-
-
-        document
-            .querySelectorAll(".nav-season")
-            .forEach(
-                seasonElement => {
-
-                    seasonElement.classList.add(
-                        "open"
-                    );
-
-                }
-            );
-
-    }
-
-}
+});
 
 
 /* =====================================================
    SELECT EPISODE
 ===================================================== */
 
-function selectEpisode(
-    anime,
-    season,
-    episode
-) {
+episodeButtons.forEach(button => {
 
-    currentAnime =
-        anime;
+    button.addEventListener(
+        "click",
+        () => {
 
-    currentSeason =
-        season;
+            selectEpisode(button);
+
+        }
+    );
+
+});
+
+
+function selectEpisode(button) {
 
     currentEpisode =
-        episode;
+        button;
 
 
     /* =====================================
-       REMEMBER LAST EPISODE
+       DATA
+    ====================================== */
+
+    const video =
+        button.dataset.video;
+
+    const anime =
+        button.dataset.anime;
+
+    const season =
+        button.dataset.season;
+
+    const episode =
+        button.dataset.episode;
+
+    const title =
+        button.dataset.title;
+
+    const description =
+        button.dataset.description;
+
+
+    /* =====================================
+       SAVE LAST EPISODE
     ====================================== */
 
     localStorage.setItem(
         LAST_EPISODE_KEY,
-        JSON.stringify({
-            anime: anime.id,
-            season: season.id,
-            episode: episode.id
-        })
+        getEpisodeID(button)
+    );
+
+
+    /* =====================================
+       ACTIVE SIDEBAR BUTTON
+    ====================================== */
+
+    episodeButtons.forEach(
+        item => {
+
+            item.classList.remove(
+                "active"
+            );
+
+        }
+    );
+
+
+    button.classList.add(
+        "active"
     );
 
 
@@ -799,25 +244,25 @@ function selectEpisode(
     ====================================== */
 
     playerSeries.textContent =
-        `${anime.title} • ${season.title}`;
+        `${anime} • ${season}`;
 
 
     playerTitle.textContent =
-        episode.title;
+        title;
 
 
     detailsTitle.textContent =
-        episode.title;
+        title;
 
 
     detailsNumber.textContent =
         `EP ${String(
-            episode.number
+            episode
         ).padStart(2, "0")}`;
 
 
     detailsDescription.textContent =
-        episode.description ||
+        description ||
         "No description available.";
 
 
@@ -825,29 +270,32 @@ function selectEpisode(
        VIDEO
     ====================================== */
 
-    loadVideo(
-        episode.video
-    );
+    loadVideo(video);
 
 
     /* =====================================
        STATUS
     ====================================== */
 
-    updatePlayer();
+    updateEpisodeStatus();
 
 
     /* =====================================
-       UPDATE SIDEBAR
+       PREVIOUS / NEXT
     ====================================== */
 
-    updateNavigation(
-        searchInput.value
-    );
+    updateNavigationButtons();
 
 
     /* =====================================
-       SCROLL TO PLAYER
+       MOBILE
+    ====================================== */
+
+    closeMobileSidebar();
+
+
+    /* =====================================
+       SCROLL
     ====================================== */
 
     document
@@ -865,17 +313,6 @@ function selectEpisode(
 ===================================================== */
 
 function loadVideo(videoURL) {
-
-    /*
-       Replace this function later if you
-       use Mux or another video platform.
-
-       For a normal MP4:
-
-       video:
-       "https://example.com/video.mp4"
-    */
-
 
     if (
         !videoURL ||
@@ -919,42 +356,187 @@ function loadVideo(videoURL) {
 
 
 /* =====================================================
-   UPDATE PLAYER
+   WATCHED STATUS
 ===================================================== */
 
-function updatePlayer() {
+function getEpisodeID(button) {
+
+    return (
+        button.dataset.anime +
+        "|" +
+        button.dataset.season +
+        "|" +
+        button.dataset.episode
+    );
+
+}
+
+
+function isWatched(button) {
+
+    return watchedEpisodes.includes(
+        getEpisodeID(button)
+    );
+
+}
+
+
+/* =====================================================
+   MARK WATCHED
+===================================================== */
+
+function markAsWatched(button) {
+
+    const id =
+        getEpisodeID(button);
+
+
+    if (
+        !watchedEpisodes.includes(id)
+    ) {
+
+        watchedEpisodes.push(id);
+
+    }
+
+
+    saveWatched();
+
+    refreshWatchedDisplay();
+
+}
+
+
+/* =====================================================
+   UNMARK WATCHED
+===================================================== */
+
+function markAsUnwatched(button) {
+
+    const id =
+        getEpisodeID(button);
+
+
+    watchedEpisodes =
+        watchedEpisodes.filter(
+            item => item !== id
+        );
+
+
+    saveWatched();
+
+    refreshWatchedDisplay();
+
+}
+
+
+/* =====================================================
+   TOGGLE WATCHED
+===================================================== */
+
+markWatchedButton.addEventListener(
+    "click",
+    () => {
+
+        if (!currentEpisode) {
+            return;
+        }
+
+
+        if (
+            isWatched(currentEpisode)
+        ) {
+
+            markAsUnwatched(
+                currentEpisode
+            );
+
+        } else {
+
+            markAsWatched(
+                currentEpisode
+            );
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   SAVE WATCHED
+===================================================== */
+
+function saveWatched() {
+
+    localStorage.setItem(
+        WATCHED_KEY,
+        JSON.stringify(
+            watchedEpisodes
+        )
+    );
+
+}
+
+
+/* =====================================================
+   REFRESH WATCHED DISPLAY
+===================================================== */
+
+function refreshWatchedDisplay() {
+
+    episodeButtons.forEach(
+        button => {
+
+            if (
+                isWatched(button)
+            ) {
+
+                button.classList.add(
+                    "watched"
+                );
+
+            } else {
+
+                button.classList.remove(
+                    "watched"
+                );
+
+            }
+
+        }
+    );
+
+
+    updateProgressCounters();
+
+    updateEpisodeStatus();
+
+}
+
+
+/* =====================================================
+   CURRENT STATUS
+===================================================== */
+
+function updateEpisodeStatus() {
 
     if (!currentEpisode) {
 
-        previousButton.disabled =
-            true;
+        playerStatus.textContent =
+            "Not started";
 
-        nextButton.disabled =
-            true;
-
-        markWatchedButton.disabled =
-            true;
+        markWatchedButton.textContent =
+            "Mark as watched";
 
         return;
 
     }
 
 
-    markWatchedButton.disabled =
-        false;
-
-
-    const watched =
-        isWatched(
-            currentEpisode.id
-        );
-
-
-    /* =====================================
-       STATUS
-    ====================================== */
-
-    if (watched) {
+    if (
+        isWatched(currentEpisode)
+    ) {
 
         playerStatus.textContent =
             "✓ Watched";
@@ -972,75 +554,125 @@ function updatePlayer() {
 
     }
 
-
-    /* =====================================
-       PREVIOUS / NEXT
-    ====================================== */
-
-    const allEpisodes =
-        getAllEpisodes();
+}
 
 
-    const index =
-        allEpisodes.findIndex(
-            item =>
-                item.episode.id ===
-                currentEpisode.id
+/* =====================================================
+   PROGRESS COUNTERS
+===================================================== */
+
+function updateProgressCounters() {
+
+    document
+        .querySelectorAll(".anime-group")
+        .forEach(animeGroup => {
+
+            const buttons =
+                animeGroup.querySelectorAll(
+                    ".episode-button"
+                );
+
+
+            const watched =
+                Array.from(buttons)
+                    .filter(
+                        button =>
+                            isWatched(button)
+                    )
+                    .length;
+
+
+            const counter =
+                animeGroup.querySelector(
+                    ".anime-info small"
+                );
+
+
+            if (counter) {
+
+                counter.textContent =
+                    `${watched} / ${buttons.length} watched`;
+
+            }
+
+        });
+
+
+    document
+        .querySelectorAll(".season-group")
+        .forEach(seasonGroup => {
+
+            const buttons =
+                seasonGroup.querySelectorAll(
+                    ".episode-button"
+                );
+
+
+            const watched =
+                Array.from(buttons)
+                    .filter(
+                        button =>
+                            isWatched(button)
+                    )
+                    .length;
+
+
+            const counter =
+                seasonGroup.querySelector(
+                    ".season-button small"
+                );
+
+
+            if (counter) {
+
+                counter.textContent =
+                    `${watched} / ${buttons.length}`;
+
+            }
+
+        });
+
+}
+
+
+/* =====================================================
+   PREVIOUS / NEXT
+===================================================== */
+
+function updateNavigationButtons() {
+
+    if (!currentEpisode) {
+
+        previousButton.disabled =
+            true;
+
+        nextButton.disabled =
+            true;
+
+        return;
+
+    }
+
+
+    const currentIndex =
+        episodeButtons.indexOf(
+            currentEpisode
         );
 
 
     previousButton.disabled =
-        index <= 0;
+        currentIndex <= 0;
 
 
     nextButton.disabled =
-        index ===
-        allEpisodes.length - 1;
+        currentIndex >=
+        episodeButtons.length - 1;
 
 }
 
 
 /* =====================================================
-   GET ALL EPISODES
-===================================================== */
-
-function getAllEpisodes() {
-
-    const result = [];
-
-
-    reactionLibrary.forEach(
-        anime => {
-
-            anime.seasons.forEach(
-                season => {
-
-                    season.episodes.forEach(
-                        episode => {
-
-                            result.push({
-                                anime,
-                                season,
-                                episode
-                            });
-
-                        }
-                    );
-
-                }
-            );
-
-        }
-    );
-
-
-    return result;
-
-}
-
-
-/* =====================================================
-   NEXT EPISODE
+   NEXT
 ===================================================== */
 
 nextButton.addEventListener(
@@ -1052,32 +684,19 @@ nextButton.addEventListener(
         }
 
 
-        const allEpisodes =
-            getAllEpisodes();
-
-
         const index =
-            allEpisodes.findIndex(
-                item =>
-                    item.episode.id ===
-                    currentEpisode.id
+            episodeButtons.indexOf(
+                currentEpisode
             );
 
 
         if (
-            index >= 0 &&
             index <
-            allEpisodes.length - 1
+            episodeButtons.length - 1
         ) {
 
-            const next =
-                allEpisodes[index + 1];
-
-
             selectEpisode(
-                next.anime,
-                next.season,
-                next.episode
+                episodeButtons[index + 1]
             );
 
         }
@@ -1087,7 +706,7 @@ nextButton.addEventListener(
 
 
 /* =====================================================
-   PREVIOUS EPISODE
+   PREVIOUS
 ===================================================== */
 
 previousButton.addEventListener(
@@ -1099,28 +718,16 @@ previousButton.addEventListener(
         }
 
 
-        const allEpisodes =
-            getAllEpisodes();
-
-
         const index =
-            allEpisodes.findIndex(
-                item =>
-                    item.episode.id ===
-                    currentEpisode.id
+            episodeButtons.indexOf(
+                currentEpisode
             );
 
 
         if (index > 0) {
 
-            const previous =
-                allEpisodes[index - 1];
-
-
             selectEpisode(
-                previous.anime,
-                previous.season,
-                previous.episode
+                episodeButtons[index - 1]
             );
 
         }
@@ -1130,33 +737,7 @@ previousButton.addEventListener(
 
 
 /* =====================================================
-   MARK WATCHED BUTTON
-===================================================== */
-
-markWatchedButton.addEventListener(
-    "click",
-    () => {
-
-        if (!currentEpisode) {
-            return;
-        }
-
-
-        toggleWatched(
-            currentEpisode.id
-        );
-
-    }
-);
-
-
-/* =====================================================
-   AUTOMATICALLY MARK WATCHED
-=====================================================
-
-   When the video reaches the end,
-   mark the episode as watched.
-
+   AUTO MARK AS WATCHED
 ===================================================== */
 
 videoPlayer.addEventListener(
@@ -1165,21 +746,12 @@ videoPlayer.addEventListener(
 
         if (
             currentEpisode &&
-            !isWatched(
-                currentEpisode.id
-            )
+            !isWatched(currentEpisode)
         ) {
 
-            watchedEpisodes.push(
-                currentEpisode.id
+            markAsWatched(
+                currentEpisode
             );
-
-
-            saveWatched();
-
-            updateNavigation();
-
-            updatePlayer();
 
         }
 
@@ -1193,11 +765,116 @@ videoPlayer.addEventListener(
 
 searchInput.addEventListener(
     "input",
-    event => {
+    () => {
 
-        updateNavigation(
-            event.target.value
-        );
+        const search =
+            searchInput.value
+                .toLowerCase()
+                .trim();
+
+
+        document
+            .querySelectorAll(
+                ".anime-group"
+            )
+            .forEach(
+                animeGroup => {
+
+                    let animeMatches =
+                        false;
+
+
+                    const animeName =
+                        animeGroup
+                            .querySelector(
+                                ".anime-info strong"
+                            )
+                            .textContent
+                            .toLowerCase();
+
+
+                    if (
+                        animeName.includes(search)
+                    ) {
+
+                        animeMatches =
+                            true;
+
+                    }
+
+
+                    const episodeGroups =
+                        animeGroup
+                            .querySelectorAll(
+                                ".episode-button"
+                            );
+
+
+                    episodeGroups.forEach(
+                        episode => {
+
+                            const title =
+                                episode
+                                    .dataset
+                                    .title
+                                    .toLowerCase();
+
+
+                            const matches =
+                                !search ||
+                                animeMatches ||
+                                title.includes(search);
+
+
+                            episode.style.display =
+                                matches
+                                    ? "flex"
+                                    : "none";
+
+                        }
+                    );
+
+
+                    const hasVisibleEpisode =
+                        Array.from(
+                            episodeGroups
+                        ).some(
+                            episode =>
+                                episode.style.display !==
+                                "none"
+                        );
+
+
+                    if (
+                        search &&
+                        (
+                            animeMatches ||
+                            hasVisibleEpisode
+                        )
+                    ) {
+
+                        animeGroup.classList.add(
+                            "open"
+                        );
+
+                        animeGroup
+                            .querySelectorAll(
+                                ".season-group"
+                            )
+                            .forEach(
+                                season => {
+
+                                    season.classList.add(
+                                        "open"
+                                    );
+
+                                }
+                            );
+
+                    }
+
+                }
+            );
 
     }
 );
@@ -1255,7 +932,7 @@ sidebarOverlay.addEventListener(
    DARK MODE
 ===================================================== */
 
-function applyTheme() {
+function loadTheme() {
 
     const dark =
         localStorage.getItem(
@@ -1271,15 +948,6 @@ function applyTheme() {
 
         themeIcon.textContent =
             "☀";
-
-    } else {
-
-        document.body.classList.remove(
-            "dark-mode"
-        );
-
-        themeIcon.textContent =
-            "☾";
 
     }
 
@@ -1320,10 +988,8 @@ themeToggle.addEventListener(
 function restoreLastEpisode() {
 
     const saved =
-        JSON.parse(
-            localStorage.getItem(
-                LAST_EPISODE_KEY
-            )
+        localStorage.getItem(
+            LAST_EPISODE_KEY
         );
 
 
@@ -1332,94 +998,64 @@ function restoreLastEpisode() {
     }
 
 
-    const anime =
-        reactionLibrary.find(
+    const button =
+        episodeButtons.find(
             item =>
-                item.id ===
-                saved.anime
+                getEpisodeID(item) ===
+                saved
         );
 
 
-    if (!anime) {
+    if (!button) {
         return;
     }
 
-
-    const season =
-        anime.seasons.find(
-            item =>
-                item.id ===
-                saved.season
-        );
-
-
-    if (!season) {
-        return;
-    }
-
-
-    const episode =
-        season.episodes.find(
-            item =>
-                item.id ===
-                saved.episode
-        );
-
-
-    if (!episode) {
-        return;
-    }
-
-
-    /*
-       We restore the selected episode,
-       but don't automatically start playback.
-    */
-
-    currentAnime =
-        anime;
-
-    currentSeason =
-        season;
 
     currentEpisode =
-        episode;
+        button;
+
+
+    button.classList.add(
+        "active"
+    );
 
 
     playerSeries.textContent =
-        `${anime.title} • ${season.title}`;
+        `${button.dataset.anime} • ${button.dataset.season}`;
 
 
     playerTitle.textContent =
-        episode.title;
+        button.dataset.title;
 
 
     detailsTitle.textContent =
-        episode.title;
+        button.dataset.title;
 
 
     detailsNumber.textContent =
         `EP ${String(
-            episode.number
+            button.dataset.episode
         ).padStart(2, "0")}`;
 
 
     detailsDescription.textContent =
-        episode.description ||
+        button.dataset.description ||
         "No description available.";
 
 
-    updatePlayer();
+    updateEpisodeStatus();
+
+    updateNavigationButtons();
 
 }
 
 
 /* =====================================================
-   INITIALIZATION
+   START
 ===================================================== */
 
-applyTheme();
+loadTheme();
 
-updateNavigation();
+refreshWatchedDisplay();
 
 restoreLastEpisode();
