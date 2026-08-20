@@ -2,99 +2,562 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
-                 "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "SF Pro Display",
+        "SF Pro Text",
+        "Helvetica Neue",
+        Arial,
+        sans-serif;
 }
+
+
+/* =========================================================
+   PAGE
+========================================================= */
 
 body {
     min-height: 100vh;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     overflow: hidden;
     position: relative;
-    color: #111;
-    background: #f5f5f7;
+
+    color: #3b2730;
+
+    background: #fff4f8;
 }
+
+
+/* =========================================================
+   ANIMATED PINK BACKGROUND
+========================================================= */
 
 .background {
     position: fixed;
-    inset: 0;
-    z-index: -1;
+
+    inset: -10%;
+
+    z-index: -2;
+
+    overflow: hidden;
+
     background:
-        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.9), transparent 35%),
-        radial-gradient(circle at 80% 30%, rgba(180,220,255,0.5), transparent 40%),
-        radial-gradient(circle at 50% 90%, rgba(220,220,255,0.5), transparent 40%),
-        linear-gradient(135deg, #ffffff, #eef2f7);
+        linear-gradient(
+            135deg,
+            #fffafd 0%,
+            #fff3f8 40%,
+            #ffeaf2 70%,
+            #fff7fa 100%
+        );
 }
 
-/* Main glass container */
+
+/* =========================================================
+   PINK WAVE 1
+========================================================= */
+
+.background::before {
+    content: "";
+
+    position: absolute;
+
+    width: 150%;
+    height: 70%;
+
+    left: -60%;
+    top: 5%;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(255, 185, 214, 0.65) 0%,
+            rgba(255, 205, 225, 0.42) 35%,
+            rgba(255, 225, 237, 0.18) 58%,
+            transparent 72%
+        );
+
+    filter: blur(45px);
+
+    animation:
+        waveLeftToRight 18s linear infinite;
+}
+
+
+/* =========================================================
+   PINK WAVE 2
+========================================================= */
+
+.background::after {
+    content: "";
+
+    position: absolute;
+
+    width: 150%;
+    height: 65%;
+
+    left: -70%;
+    bottom: -5%;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(255, 210, 230, 0.75) 0%,
+            rgba(255, 190, 220, 0.42) 35%,
+            rgba(255, 225, 237, 0.2) 58%,
+            transparent 72%
+        );
+
+    filter: blur(55px);
+
+    animation:
+        waveRightLayer 25s linear infinite;
+}
+
+
+/* =========================================================
+   WAVE ANIMATIONS
+========================================================= */
+
+@keyframes waveLeftToRight {
+
+    0% {
+        transform:
+            translateX(-15%)
+            translateY(0)
+            rotate(-3deg)
+            scale(1);
+    }
+
+    25% {
+        transform:
+            translateX(10%)
+            translateY(2vh)
+            rotate(1deg)
+            scale(1.05);
+    }
+
+    50% {
+        transform:
+            translateX(30%)
+            translateY(-2vh)
+            rotate(3deg)
+            scale(1.08);
+    }
+
+    75% {
+        transform:
+            translateX(50%)
+            translateY(2vh)
+            rotate(1deg)
+            scale(1.05);
+    }
+
+    100% {
+        transform:
+            translateX(70%)
+            translateY(0)
+            rotate(-3deg)
+            scale(1);
+    }
+}
+
+
+@keyframes waveRightLayer {
+
+    0% {
+        transform:
+            translateX(-20%)
+            translateY(2vh)
+            rotate(3deg)
+            scale(1.05);
+    }
+
+    25% {
+        transform:
+            translateX(5%)
+            translateY(-2vh)
+            rotate(0deg)
+            scale(1);
+    }
+
+    50% {
+        transform:
+            translateX(30%)
+            translateY(2vh)
+            rotate(-3deg)
+            scale(1.08);
+    }
+
+    75% {
+        transform:
+            translateX(55%)
+            translateY(-1vh)
+            rotate(0deg)
+            scale(1.04);
+    }
+
+    100% {
+        transform:
+            translateX(80%)
+            translateY(2vh)
+            rotate(3deg)
+            scale(1.05);
+    }
+}
+
+
+/* =========================================================
+   MOUSE FOLLOWING GLOW
+========================================================= */
+
+.mouse-glow {
+    position: fixed;
+
+    width: 450px;
+    height: 450px;
+
+    left: 0;
+    top: 0;
+
+    pointer-events: none;
+
+    z-index: -1;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 190, 215, 0.28) 0%,
+            rgba(255, 210, 230, 0.15) 30%,
+            rgba(255, 225, 237, 0.06) 50%,
+            transparent 70%
+        );
+
+    filter: blur(25px);
+
+    transform:
+        translate(-50%, -50%);
+
+    opacity: 0.9;
+
+    transition:
+        opacity 0.4s ease;
+}
+
+
+/* =========================================================
+   MAIN GLASS CARD
+========================================================= */
+
 .glass-card {
     width: 420px;
-    padding: 45px;
+
+    padding: 38px 42px 42px;
+
     border-radius: 32px;
 
-    background: rgba(255, 255, 255, 0.55);
-    backdrop-filter: blur(30px) saturate(160%);
-    -webkit-backdrop-filter: blur(30px) saturate(160%);
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,0.68),
+            rgba(255,255,255,0.38)
+        );
+
+    backdrop-filter:
+        blur(35px)
+        saturate(170%);
+
+    -webkit-backdrop-filter:
+        blur(35px)
+        saturate(170%);
+
+    border:
+        1px solid rgba(255,255,255,0.8);
+
+    box-shadow:
+        0 35px 80px rgba(190,90,125,0.12),
+        0 0 80px rgba(255,180,210,0.12),
+        0 10px 30px rgba(190,90,125,0.06),
+        inset 0 1px 1px rgba(255,255,255,0.95),
+        inset 0 -1px 1px rgba(255,200,220,0.15);
+
+    text-align: center;
+
+    position: relative;
+
+    z-index: 10;
+
+    animation:
+        cardAppear 0.8s ease-out;
+}
+
+
+/* =========================================================
+   CARD ENTRANCE
+========================================================= */
+
+@keyframes cardAppear {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(12px)
+            scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* =========================================================
+   PROFILE PICTURE
+========================================================= */
+
+.profile {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    width: 100%;
+
+    text-align: center;
+
+    margin-bottom: 28px;
+}
+
+.profile-picture {
+    width: 100px;
+    height: 100px;
+
+    border-radius: 50%;
+
+    padding: 4px;
+
+    /* Pink glass frame */
+    background: linear-gradient(
+        135deg,
+        #ffb6d5,
+        #ff8fbd,
+        #ffc7df,
+        #ff9fc8
+    );
+
+    /* Pink glow */
+    box-shadow:
+        0 8px 25px rgba(255, 105, 165, 0.25),
+        0 0 35px rgba(255, 150, 195, 0.35),
+        0 0 60px rgba(255, 180, 215, 0.2),
+        inset 0 1px 2px rgba(255,255,255,0.9);
+
+    margin-bottom: 14px;
+
+    position: relative;
+
+    animation: profileFloat 5s ease-in-out infinite;
+}
+
+
+/* Profile image itself */
+
+.profile-picture img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    border: 2px solid rgba(255,255,255,0.9);
+
+    background: #ffe6f0;
+}
+
+
+/* Subtle highlight around the frame */
+
+.profile-picture::after {
+    content: "";
+
+    position: absolute;
+
+    inset: -2px;
+
+    border-radius: 50%;
 
     border: 1px solid rgba(255,255,255,0.7);
 
-    box-shadow:
-        0 30px 60px rgba(0,0,0,0.08),
-        inset 0 1px 1px rgba(255,255,255,0.8);
-
-    text-align: center;
+    pointer-events: none;
 }
 
-h1 {
-    font-size: 44px;
+
+/* Gentle floating animation */
+
+@keyframes profileFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+/* =========================================================
+   PROFILE NAME
+========================================================= */
+
+.profile-name {
+    font-size: 27px;
+
     font-weight: 700;
-    letter-spacing: -1.5px;
-    margin-bottom: 8px;
-    color: #111;
+
+    letter-spacing: -0.8px;
+
+    color: #3b2730;
+
+    margin-bottom: 4px;
 }
 
-p {
-    font-size: 17px;
-    color: #6e6e73;
-    margin-bottom: 32px;
+
+.profile-handle {
+    font-size: 14px;
+
+    color: #a07887;
+
+    margin: 0;
+
+    letter-spacing: 0.2px;
 }
+
+
+/* =========================================================
+   LINKS
+========================================================= */
 
 .links {
     display: flex;
+
     flex-direction: column;
-    gap: 14px;
+
+    gap: 13px;
 }
 
-/* Glass buttons */
+
+/* =========================================================
+   GLASS BUTTONS
+========================================================= */
+
 .glass-link {
+    position: relative;
+
     display: flex;
+
     align-items: center;
     justify-content: center;
+
     gap: 12px;
 
-    padding: 16px;
+    padding: 16px 18px;
+
+    min-height: 57px;
 
     border-radius: 18px;
 
-    color: #111;
+    color: #3b2730;
+
     text-decoration: none;
+
     font-size: 17px;
+
     font-weight: 500;
 
-    background: rgba(255,255,255,0.45);
-    border: 1px solid rgba(255,255,255,0.8);
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,0.62),
+            rgba(255,255,255,0.34)
+        );
+
+    border:
+        1px solid rgba(255,255,255,0.78);
 
     box-shadow:
-        0 8px 20px rgba(0,0,0,0.05),
-        inset 0 1px 2px rgba(255,255,255,0.9);
+        0 8px 22px rgba(190,90,125,0.06),
+        inset 0 1px 2px rgba(255,255,255,0.95),
+        inset 0 -1px 1px rgba(255,190,215,0.12);
+
+    overflow: hidden;
 
     transition:
         transform 0.25s ease,
         background 0.25s ease,
-        box-shadow 0.25s ease;
+        box-shadow 0.25s ease,
+        border 0.25s ease;
 }
+
+
+/* =========================================================
+   BUTTON SHINE
+========================================================= */
+
+.glass-link::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 60%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,0.4),
+            transparent
+        );
+
+    transform: skewX(-20deg);
+
+    transition:
+        left 0.6s ease;
+}
+
+
+.glass-link:hover::before {
+    left: 130%;
+}
+
+
+/* =========================================================
+   ICONS
+========================================================= */
 
 .glass-link img {
     width: 24px !important;
@@ -104,51 +567,77 @@ p {
     max-height: 24px;
 
     object-fit: contain;
+
     flex-shrink: 0;
+
+    transition:
+        transform 0.25s ease;
 }
+
+
+/* =========================================================
+   LINK HOVER
+========================================================= */
 
 .glass-link:hover {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
 
-    background: rgba(255,255,255,0.75);
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,0.82),
+            rgba(255,235,244,0.62)
+        );
+
+    border:
+        1px solid rgba(255,255,255,0.95);
 
     box-shadow:
-        0 15px 35px rgba(0,0,0,0.1),
+        0 15px 35px rgba(190,90,125,0.12),
+        0 5px 15px rgba(190,90,125,0.05),
         inset 0 1px 3px rgba(255,255,255,1);
 }
+
+
+.glass-link:hover img {
+    transform: scale(1.08);
+}
+
 
 .glass-link:active {
     transform: scale(0.98);
 }
 
-/* Mobile support */
-@media (max-width: 500px) {
-    .glass-card {
-        width: 90%;
-        padding: 32px;
-        border-radius: 26px;
-    }
 
-    h1 {
-        font-size: 36px;
-    }
-}
+/* =========================================================
+   CONTACT INFORMATION
+========================================================= */
 
 .contact-info {
     position: fixed !important;
+
     bottom: 15px !important;
+
     left: 0 !important;
     right: 0 !important;
 
     width: 100%;
+
     text-align: center;
 
     font-size: 13px;
-    color: rgba(0, 0, 0, 0.4);
+
+    color: rgba(80,45,60,0.42);
 
     letter-spacing: 0.2px;
+
     z-index: 9999;
 }
+
+
+/* =========================================================
+   FLOATING GIF
+========================================================= */
 
 .corner-gif {
     position: fixed;
@@ -163,13 +652,20 @@ p {
 
     z-index: 5;
 
-    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.12));
+    filter:
+        drop-shadow(
+            0 10px 20px rgba(190,90,125,0.15)
+        );
 
-    animation: floatGif 4s ease-in-out infinite;
+    animation:
+        floatGif 4s ease-in-out infinite;
 }
 
+
 @keyframes floatGif {
-    0%, 100% {
+
+    0%,
+    100% {
         transform: translateY(0);
     }
 
@@ -178,105 +674,57 @@ p {
     }
 }
 
-/* Dark mode toggle button */
-.theme-toggle {
-    position: fixed;
 
-    bottom: 20px;
-    left: 20px;
+/* =========================================================
+   MOBILE
+========================================================= */
 
-    width: 45px;
-    height: 45px;
+@media (max-width: 500px) {
 
-    border-radius: 50%;
+    .glass-card {
+        width: 90%;
 
-    border: 1px solid rgba(255,255,255,0.5);
+        padding: 32px;
 
-    background: rgba(255,255,255,0.45);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-
-    font-size: 20px;
-    cursor: pointer;
-
-    box-shadow:
-        0 8px 20px rgba(0,0,0,0.12);
-
-    transition: all 0.3s ease;
-
-    z-index: 9999;
-}
-
-.theme-toggle:hover {
-    transform: scale(1.1);
-}
+        border-radius: 28px;
+    }
 
 
-/* =====================
-   DARK MODE
-===================== */
-
-body.dark-mode {
-    color: #fff;
-    background: #050505;
-}
+    .profile-picture {
+        width: 86px;
+        height: 86px;
+    }
 
 
-body.dark-mode .background {
-    background:
-        radial-gradient(circle at 20% 20%, rgba(80,80,120,0.4), transparent 35%),
-        radial-gradient(circle at 80% 30%, rgba(0,120,255,0.25), transparent 40%),
-        linear-gradient(135deg, #111, #000);
-}
+    .profile-name {
+        font-size: 24px;
+    }
 
 
-body.dark-mode .glass-card {
-    background: rgba(255,255,255,0.08);
+    .glass-link {
+        min-height: 54px;
 
-    border: 1px solid rgba(255,255,255,0.15);
-
-    box-shadow:
-        0 30px 60px rgba(0,0,0,0.5),
-        inset 0 1px 1px rgba(255,255,255,0.15);
-}
+        padding: 14px 16px;
+    }
 
 
-body.dark-mode .glass-link {
-    color: white;
+    .corner-gif {
+        right: 18px;
+        bottom: 22px;
 
-    background:
-        rgba(255,255,255,0.08);
-
-    border:
-        1px solid rgba(255,255,255,0.15);
-
-    box-shadow:
-        0 8px 20px rgba(0,0,0,0.3);
-}
+        width: 52px;
+        height: 52px;
+    }
 
 
-body.dark-mode .glass-link:hover {
-    background:
-        rgba(255,255,255,0.18);
-}
+    .contact-info {
+        bottom: 10px !important;
+
+        font-size: 11px;
+    }
 
 
-body.dark-mode h1 {
-    color: white;
-}
-
-
-body.dark-mode p {
-    color: rgba(255,255,255,0.6);
-}
-
-
-body.dark-mode .contact-info {
-    color: rgba(255,255,255,0.45);
-}
-
-
-body.dark-mode .theme-toggle {
-    background: rgba(255,255,255,0.15);
-    color: white;
+    .mouse-glow {
+        display: none;
+    }
 }
