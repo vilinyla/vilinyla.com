@@ -1,748 +1,467 @@
+:root {
+    color-scheme: dark;
+    --void: #080808;
+    --obsidian: #101010;
+    --charcoal: #181818;
+    --iron: #292929;
+    --ash: #a6a6a6;
+    --bone: #e6e1d7;
+    --silver: #c8c8c8;
+    --muted: #77736d;
+    --line: rgba(218, 214, 205, 0.22);
+    --line-bright: rgba(235, 231, 220, 0.46);
+    --ember: rgba(225, 225, 225, 0.08);
+    --gothic-serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-
-    font-family:
-        -apple-system,
-        BlinkMacSystemFont,
-        "SF Pro Display",
-        "SF Pro Text",
-        "Helvetica Neue",
-        Arial,
-        sans-serif;
 }
 
-
-/* =========================================================
-   PAGE
-========================================================= */
+html {
+    min-height: 100%;
+    background: var(--void);
+}
 
 body {
     min-height: 100vh;
-
     display: flex;
     justify-content: center;
     align-items: center;
-
     overflow: hidden;
     position: relative;
-
-    color: #2f3542;
-
-    background: #f4f6fa;
+    isolation: isolate;
+    color: var(--bone);
+    background:
+        radial-gradient(ellipse at 50% 42%, rgba(110, 110, 110, 0.12), transparent 45%),
+        linear-gradient(180deg, #151515 0%, #090909 58%, #030303 100%);
+    font-family: var(--gothic-serif);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
 }
 
-
-/* =========================================================
-   ANIMATED BLUE / GRAY BACKGROUND
-========================================================= */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.22;
+    background-image:
+        repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,0.018) 4px),
+        repeating-linear-gradient(90deg, transparent 0 5px, rgba(255,255,255,0.012) 6px);
+    mix-blend-mode: screen;
+}
 
 .background {
     position: fixed;
-
     inset: -10%;
-
     z-index: -2;
-
     overflow: hidden;
-
     background:
-        linear-gradient(
-            135deg,
-            #ffffff 0%,
-            #f4f6fa 35%,
-            #e8edf7 65%,
-            #dadada 100%
-        );
+        radial-gradient(ellipse at 48% 45%, rgba(118, 118, 118, 0.15) 0%, transparent 38%),
+        linear-gradient(135deg, #050505 0%, #171717 38%, #0c0c0c 68%, #020202 100%);
 }
-
-
-/* =========================================================
-   BLUE WAVE 1
-========================================================= */
 
 .background::before {
     content: "";
-
     position: absolute;
-
     width: 150%;
     height: 70%;
-
     left: -60%;
     top: 5%;
-
     border-radius: 50%;
-
-    background:
-        radial-gradient(
-            ellipse at center,
-            rgba(175, 198, 255, 0.70) 0%,
-            rgba(175, 198, 255, 0.48) 30%,
-            rgba(218, 218, 218, 0.25) 55%,
-            transparent 72%
-        );
-
-    filter: blur(45px);
-
-    animation:
-        waveLeftToRight 18s linear infinite;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(220, 220, 220, 0.16) 0%,
+        rgba(175, 175, 175, 0.09) 30%,
+        rgba(90, 90, 90, 0.045) 55%,
+        transparent 72%
+    );
+    filter: blur(55px);
+    animation: waveLeftToRight 26s ease-in-out infinite alternate;
 }
-
-
-/* =========================================================
-   BLUE / GRAY WAVE 2
-========================================================= */
 
 .background::after {
     content: "";
-
     position: absolute;
-
     width: 150%;
     height: 65%;
-
     left: -70%;
     bottom: -5%;
-
     border-radius: 50%;
-
-    background:
-        radial-gradient(
-            ellipse at center,
-            rgba(175, 198, 255, 0.58) 0%,
-            rgba(218, 218, 218, 0.48) 35%,
-            rgba(175, 198, 255, 0.20) 58%,
-            transparent 72%
-        );
-
-    filter: blur(55px);
-
-    animation:
-        waveRightLayer 25s linear infinite;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(190, 190, 190, 0.12) 0%,
+        rgba(130, 130, 130, 0.075) 35%,
+        rgba(65, 65, 65, 0.04) 58%,
+        transparent 72%
+    );
+    filter: blur(65px);
+    animation: waveRightLayer 34s ease-in-out infinite alternate;
 }
-
-
-/* =========================================================
-   WAVE ANIMATIONS
-========================================================= */
 
 @keyframes waveLeftToRight {
-
     0% {
-        transform:
-            translateX(-15%)
-            translateY(0)
-            rotate(-3deg)
-            scale(1);
+        transform: translateX(-12%) translateY(0) rotate(-3deg) scale(1);
     }
-
     25% {
-        transform:
-            translateX(10%)
-            translateY(2vh)
-            rotate(1deg)
-            scale(1.05);
+        transform: translateX(5%) translateY(2vh) rotate(1deg) scale(1.04);
     }
-
     50% {
-        transform:
-            translateX(30%)
-            translateY(-2vh)
-            rotate(3deg)
-            scale(1.08);
+        transform: translateX(25%) translateY(-2vh) rotate(3deg) scale(1.08);
     }
-
     75% {
-        transform:
-            translateX(50%)
-            translateY(2vh)
-            rotate(1deg)
-            scale(1.05);
+        transform: translateX(43%) translateY(2vh) rotate(1deg) scale(1.04);
     }
-
     100% {
-        transform:
-            translateX(70%)
-            translateY(0)
-            rotate(-3deg)
-            scale(1);
+        transform: translateX(65%) translateY(0) rotate(-3deg) scale(1);
     }
 }
-
 
 @keyframes waveRightLayer {
-
     0% {
-        transform:
-            translateX(-20%)
-            translateY(2vh)
-            rotate(3deg)
-            scale(1.05);
+        transform: translateX(-18%) translateY(2vh) rotate(3deg) scale(1.05);
     }
-
     25% {
-        transform:
-            translateX(5%)
-            translateY(-2vh)
-            rotate(0deg)
-            scale(1);
+        transform: translateX(4%) translateY(-2vh) rotate(0deg) scale(1);
     }
-
     50% {
-        transform:
-            translateX(30%)
-            translateY(2vh)
-            rotate(-3deg)
-            scale(1.08);
+        transform: translateX(28%) translateY(2vh) rotate(-3deg) scale(1.08);
     }
-
     75% {
-        transform:
-            translateX(55%)
-            translateY(-1vh)
-            rotate(0deg)
-            scale(1.04);
+        transform: translateX(48%) translateY(-1vh) rotate(0deg) scale(1.04);
     }
-
     100% {
-        transform:
-            translateX(80%)
-            translateY(2vh)
-            rotate(3deg)
-            scale(1.05);
+        transform: translateX(72%) translateY(2vh) rotate(3deg) scale(1.05);
     }
 }
-
-
-/* =========================================================
-   MOUSE FOLLOWING GLOW
-========================================================= */
 
 .mouse-glow {
     position: fixed;
-
     width: 450px;
     height: 450px;
-
     left: 0;
     top: 0;
-
     pointer-events: none;
-
     z-index: -1;
-
     border-radius: 50%;
-
-    background:
-        radial-gradient(
-            circle,
-            rgba(175, 198, 255, 0.32) 0%,
-            rgba(175, 198, 255, 0.18) 30%,
-            rgba(218, 218, 218, 0.08) 50%,
-            transparent 70%
-        );
-
-    filter: blur(25px);
-
-    transform:
-        translate(-50%, -50%);
-
-    opacity: 0.9;
-
-    transition:
-        opacity 0.4s ease;
+    background: radial-gradient(
+        circle,
+        rgba(235, 235, 235, 0.12) 0%,
+        rgba(185, 185, 185, 0.07) 30%,
+        rgba(120, 120, 120, 0.035) 50%,
+        transparent 70%
+    );
+    filter: blur(30px);
+    transform: translate(-50%, -50%);
+    opacity: 0.8;
+    transition: opacity 0.4s ease;
 }
-
-
-/* =========================================================
-   MAIN GLASS CARD
-========================================================= */
 
 .glass-card {
     width: 420px;
-
     padding: 38px 42px 42px;
-
-    border-radius: 32px;
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(255, 255, 255, 0.72),
-            rgba(218, 218, 218, 0.30)
-        );
-
-    backdrop-filter:
-        blur(35px)
-        saturate(170%);
-
-    -webkit-backdrop-filter:
-        blur(35px)
-        saturate(170%);
-
-    border:
-        1px solid rgba(255, 255, 255, 0.85);
-
-    box-shadow:
-        0 35px 80px rgba(80, 100, 140, 0.12),
-        0 0 80px rgba(175, 198, 255, 0.16),
-        0 10px 30px rgba(80, 100, 140, 0.07),
-        inset 0 1px 1px rgba(255, 255, 255, 0.98),
-        inset 0 -1px 1px rgba(175, 198, 255, 0.12);
-
-    text-align: center;
-
+    border-radius: 3px;
     position: relative;
-
     z-index: 10;
-
-    animation:
-        cardAppear 0.8s ease-out;
+    text-align: center;
+    background:
+        linear-gradient(145deg, rgba(35, 35, 35, 0.96), rgba(9, 9, 9, 0.97)),
+        #101010;
+    border: 1px solid var(--line);
+    outline: 1px solid rgba(255, 255, 255, 0.035);
+    outline-offset: 5px;
+    box-shadow:
+        0 35px 90px rgba(0, 0, 0, 0.82),
+        0 0 70px rgba(210, 210, 210, 0.035),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07),
+        inset 0 -22px 40px rgba(0, 0, 0, 0.28);
+    animation: cardAppear 1s ease-out;
 }
 
+.glass-card::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(210, 206, 196, 0.12);
+    pointer-events: none;
+}
 
-/* =========================================================
-   CARD ENTRANCE
-========================================================= */
+.glass-card::after {
+    content: "✦";
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0 12px;
+    color: #aaa69e;
+    background: #111;
+    font-size: 14px;
+    line-height: 1;
+    text-shadow: 0 0 12px rgba(255,255,255,0.18);
+}
 
 @keyframes cardAppear {
-
     from {
         opacity: 0;
-
-        transform:
-            translateY(12px)
-            scale(0.97);
+        transform: translateY(16px) scale(0.985);
+        filter: blur(3px);
     }
-
     to {
         opacity: 1;
-
-        transform:
-            translateY(0)
-            scale(1);
+        transform: translateY(0) scale(1);
+        filter: blur(0);
     }
 }
-
-
-/* =========================================================
-   PROFILE
-========================================================= */
 
 .profile {
     display: flex;
-
     flex-direction: column;
-
     align-items: center;
-
     width: 100%;
-
     text-align: center;
-
     margin-bottom: 28px;
+    position: relative;
 }
-
-
-/* =========================================================
-   PROFILE PICTURE
-========================================================= */
 
 .profile-picture {
     width: 100px;
     height: 100px;
-
     border-radius: 50%;
-
-    padding: 4px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #afc6ff,
-            #d5dfff,
-            #dadada,
-            #afc6ff
-        );
-
+    padding: 3px;
+    background: linear-gradient(145deg, #e2dfd8, #55534f 42%, #161616 70%, #a6a39b);
     box-shadow:
-        0 8px 25px rgba(100, 130, 200, 0.20),
-        0 0 35px rgba(175, 198, 255, 0.35),
-        0 0 60px rgba(175, 198, 255, 0.18),
-        inset 0 1px 2px rgba(255, 255, 255, 0.95);
-
-    margin-bottom: 14px;
-
+        0 0 0 1px rgba(0, 0, 0, 0.95),
+        0 0 0 5px rgba(205, 201, 192, 0.06),
+        0 12px 30px rgba(0, 0, 0, 0.65),
+        0 0 28px rgba(220, 220, 220, 0.08);
+    margin-bottom: 17px;
     position: relative;
-
-    animation:
-        profileFloat 5s ease-in-out infinite;
 }
-
-
-/* =========================================================
-   PROFILE IMAGE
-========================================================= */
 
 .profile-picture img {
     width: 100%;
     height: 100%;
-
     display: block;
-
     object-fit: cover;
-
     border-radius: 50%;
-
-    border: 2px solid rgba(255, 255, 255, 0.95);
-
-    background: #dadada;
+    border: 2px solid #111;
+    background: #202020;
+    filter: grayscale(1) contrast(1.08) brightness(0.88);
 }
-
-
-/* =========================================================
-   PROFILE FRAME HIGHLIGHT
-========================================================= */
 
 .profile-picture::after {
     content: "";
-
     position: absolute;
-
-    inset: -2px;
-
+    inset: -5px;
     border-radius: 50%;
-
-    border:
-        1px solid rgba(255, 255, 255, 0.75);
-
+    border: 1px solid rgba(224, 220, 211, 0.23);
     pointer-events: none;
 }
 
-
-/* =========================================================
-   PROFILE FLOAT
-========================================================= */
-
-@keyframes profileFloat {
-
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-4px);
-    }
-}
-
-
-/* =========================================================
-   PROFILE NAME
-========================================================= */
-
 .profile-name {
-    font-size: 27px;
-
-    font-weight: 700;
-
-    letter-spacing: -0.8px;
-
-    color: #303846;
-
-    margin-bottom: 4px;
+    font-family: var(--gothic-serif);
+    font-size: 29px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    color: #e7e3db;
+    margin-bottom: 7px;
+    text-shadow: 0 2px 16px rgba(255,255,255,0.08);
 }
-
-
-/* =========================================================
-   PROFILE HANDLE
-========================================================= */
 
 .profile-handle {
-    font-size: 14px;
-
-    color: #69758c;
-
+    font-family: var(--gothic-serif);
+    font-size: 13px;
+    color: #85817a;
     margin: 0;
-
-    letter-spacing: 0.2px;
+    letter-spacing: 0.13em;
 }
 
-
-/* =========================================================
-   LINKS
-========================================================= */
+.profile::after {
+    content: "";
+    display: block;
+    width: 72px;
+    height: 1px;
+    margin-top: 22px;
+    background: linear-gradient(90deg, transparent, #77736b, transparent);
+}
 
 .links {
     display: flex;
-
     flex-direction: column;
-
-    gap: 13px;
+    gap: 12px;
 }
-
-
-/* =========================================================
-   GLASS BUTTONS
-========================================================= */
 
 .glass-link {
     position: relative;
-
     display: flex;
-
     align-items: center;
     justify-content: center;
-
     gap: 12px;
-
     padding: 16px 18px;
-
     min-height: 57px;
-
-    border-radius: 18px;
-
-    color: #303846;
-
+    border-radius: 2px;
+    color: #d8d5ce;
     text-decoration: none;
-
-    font-size: 17px;
-
+    font-family: var(--gothic-serif);
+    font-size: 16px;
     font-weight: 500;
-
+    letter-spacing: 0.055em;
     background:
-        linear-gradient(
-            135deg,
-            rgba(255, 255, 255, 0.70),
-            rgba(218, 218, 218, 0.32)
-        );
-
-    border:
-        1px solid rgba(255, 255, 255, 0.82);
-
+        linear-gradient(180deg, rgba(47, 47, 47, 0.82), rgba(18, 18, 18, 0.98));
+    border: 1px solid rgba(203, 199, 189, 0.2);
     box-shadow:
-        0 8px 22px rgba(80, 100, 140, 0.07),
-        inset 0 1px 2px rgba(255, 255, 255, 0.98),
-        inset 0 -1px 1px rgba(175, 198, 255, 0.12);
-
+        0 8px 22px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.85);
     overflow: hidden;
-
     transition:
-        transform 0.25s ease,
-        background 0.25s ease,
-        box-shadow 0.25s ease,
-        border 0.25s ease;
+        transform 0.28s ease,
+        background 0.28s ease,
+        box-shadow 0.28s ease,
+        border-color 0.28s ease,
+        color 0.28s ease;
 }
-
-
-/* =========================================================
-   BUTTON SHINE
-========================================================= */
 
 .glass-link::before {
     content: "";
-
     position: absolute;
-
     top: 0;
-    left: -120%;
-
+    left: -130%;
     width: 60%;
     height: 100%;
-
-    background:
-        linear-gradient(
-            90deg,
-            transparent,
-            rgba(255, 255, 255, 0.50),
-            transparent
-        );
-
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(235, 232, 224, 0.13),
+        transparent
+    );
     transform: skewX(-20deg);
-
-    transition:
-        left 0.6s ease;
+    transition: left 0.75s ease;
 }
 
+.glass-link::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(220, 216, 207, 0.035);
+    pointer-events: none;
+}
 
 .glass-link:hover::before {
-    left: 130%;
+    left: 150%;
 }
-
-
-/* =========================================================
-   ICONS
-========================================================= */
 
 .glass-link img {
     width: 24px !important;
     height: 24px !important;
-
     max-width: 24px;
     max-height: 24px;
-
     object-fit: contain;
-
     flex-shrink: 0;
-
-    transition:
-        transform 0.25s ease;
+    filter: grayscale(1) brightness(0.88);
+    opacity: 0.86;
+    transition: transform 0.25s ease, opacity 0.25s ease, filter 0.25s ease;
 }
-
-
-/* =========================================================
-   LINK HOVER
-========================================================= */
 
 .glass-link:hover {
-    transform: translateY(-3px);
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(255, 255, 255, 0.88),
-            rgba(175, 198, 255, 0.28)
-        );
-
-    border:
-        1px solid rgba(255, 255, 255, 0.98);
-
+    transform: translateY(-2px);
+    color: #fffdf7;
+    background: linear-gradient(180deg, #3b3b3b, #1c1c1c);
+    border-color: rgba(232, 228, 218, 0.48);
     box-shadow:
-        0 15px 35px rgba(80, 100, 140, 0.12),
-        0 5px 15px rgba(175, 198, 255, 0.12),
-        0 0 25px rgba(175, 198, 255, 0.10),
-        inset 0 1px 3px rgba(255, 255, 255, 1);
+        0 12px 28px rgba(0, 0, 0, 0.58),
+        0 0 22px rgba(220, 220, 220, 0.055),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
-
 
 .glass-link:hover img {
     transform: scale(1.08);
+    opacity: 1;
+    filter: grayscale(1) brightness(1.12);
 }
-
 
 .glass-link:active {
-    transform: scale(0.98);
+    transform: translateY(1px) scale(0.99);
 }
 
-
-/* =========================================================
-   CONTACT INFORMATION
-========================================================= */
+.glass-link:focus-visible {
+    outline: 1px solid #e4e0d6;
+    outline-offset: 4px;
+}
 
 .contact-info {
     position: fixed !important;
-
     bottom: 15px !important;
-
     left: 0 !important;
     right: 0 !important;
-
     width: 100%;
-
     text-align: center;
-
-    font-size: 13px;
-
-    color: rgba(55, 65, 80, 0.45);
-
-    letter-spacing: 0.2px;
-
+    font-family: var(--gothic-serif);
+    font-size: 12px;
+    color: rgba(202, 198, 189, 0.42);
+    letter-spacing: 0.09em;
     z-index: 9999;
 }
 
-
-/* =========================================================
-   FLOATING GIF
-========================================================= */
-
-.corner-gif {
-    position: fixed;
-
-    right: 30px;
-    bottom: 30px;
-
-    width: 64px;
-    height: 64px;
-
-    object-fit: contain;
-
-    z-index: 5;
-
-    filter:
-        drop-shadow(
-            0 10px 20px rgba(80, 100, 140, 0.16)
-        );
-
-    animation:
-        floatGif 4s ease-in-out infinite;
-}
-
-
-@keyframes floatGif {
-
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-10px);
-    }
-}
-
-
-/* =========================================================
-   MOBILE
-========================================================= */
-
 @media (max-width: 500px) {
+    body {
+        overflow-x: hidden;
+        overflow-y: auto;
+        min-height: 100svh;
+        padding: 28px 0 72px;
+    }
 
     .glass-card {
-        width: 90%;
-
-        padding: 32px;
-
-        border-radius: 28px;
+        width: min(90%, 420px);
+        padding: 32px 26px;
+        border-radius: 2px;
     }
-
 
     .profile-picture {
         width: 86px;
         height: 86px;
     }
 
-
     .profile-name {
-        font-size: 24px;
+        font-size: 25px;
     }
-
 
     .glass-link {
         min-height: 54px;
-
         padding: 14px 16px;
+        font-size: 15px;
     }
-
 
     .corner-gif {
         right: 18px;
         bottom: 22px;
-
         width: 52px;
         height: 52px;
     }
 
-
     .contact-info {
         bottom: 10px !important;
-
-        font-size: 11px;
+        padding: 0 12px;
+        font-size: 10px;
     }
-
 
     .mouse-glow {
         display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
     }
 }
