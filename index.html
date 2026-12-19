@@ -13,7 +13,6 @@
 <body>
 
     <div class="background"></div>
-
     <div class="mouse-glow"></div>
 
     <main class="glass-card">
@@ -22,42 +21,36 @@
 
             <div class="profile-picture">
                 <img
-                    src="assets/profile.png"
-                    alt="vilinyla"
+                    src="./assets/profile.png"
+                    alt="vilinyla profile picture"
+                    onerror="this.style.display='none';"
                 >
             </div>
 
-            <p class="profile-handle">
-                @vilinyla
-            </p>
+            <p class="profile-handle">@vilinyla</p>
 
         </div>
 
         <div class="links">
 
-            <a
-                href="https://www.youtube.com/@vilinyla"
-                class="glass-link"
-            >
-                <img
-                    src="assets/icons/youtube.png"
-                    alt="YouTube"
-                >
+            <a href="https://www.youtube.com/@vilinyla"
+               class="glass-link"
+               target="_blank"
+               rel="noopener noreferrer">
 
+                <img src="./assets/icons/youtube.png" alt="YouTube">
                 <span>YouTube</span>
+
             </a>
 
+            <a href="https://www.twitch.tv/vilinyla"
+               class="glass-link"
+               target="_blank"
+               rel="noopener noreferrer">
 
-            <a
-                href="https://www.twitch.tv/vilinyla"
-                class="glass-link"
-            >
-                <img
-                    src="assets/icons/twitch.png"
-                    alt="Twitch"
-                >
-
+                <img src="./assets/icons/twitch.png" alt="Twitch">
                 <span>Twitch</span>
+
             </a>
 
         </div>
@@ -71,5 +64,4 @@
     <script src="script.js"></script>
 
 </body>
-
 </html>

@@ -1,6 +1,6 @@
-const glow = document.querySelector(".mouse-glow");
+const mouseGlow = document.querySelector(".mouse-glow");
 
 document.addEventListener("mousemove", (event) => {
-    glow.style.left = `${event.clientX}px`;
-    glow.style.top = `${event.clientY}px`;
+    mouseGlow.style.left = `${event.clientX}px`;
+    mouseGlow.style.top = `${event.clientY}px`;
 });
